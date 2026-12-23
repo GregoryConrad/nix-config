@@ -35,6 +35,7 @@ in
         hash = "sha256-LqgOHy7QhY/q0dGECY5k74ucEv2LRm8vT/OVUFeREP4=";
         targetNamespace = "rook-ceph";
         createNamespace = true;
+        extraFieldDefinitions.spec.forceConflicts = true; # Rook created these resources before 1.20
         values = {
           # https://github.com/rook/rook/blob/master/deploy/charts/ceph-csi-drivers/values.yaml
           operatorConfig = {
