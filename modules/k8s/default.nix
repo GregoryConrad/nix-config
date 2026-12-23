@@ -34,8 +34,27 @@
     key = "token";
   };
 
+  # k3s binds etcd to its Tailscale IP, and exits if that address does not exist yet
+  # (such as when a deploy restarts tailscaled and k3s together).
+  systemd.services.k3s = {
+    after = [ "tailscaled.service" ];
+    wants = [ "tailscaled.service" ];
+    path = [ pkgs.iproute2 ];
+    preStart = ''
+      for _ in $(seq 60); do
+        if [ -n "$(ip -o address show to ${k3sConfig.nodeIP}/32)" ]; then
+          exit 0
+        fi
+        sleep 1
+      done
+      echo "timed out waiting for ${k3sConfig.nodeIP} to be assigned" >&2
+      exit 1
+    '';
+  };
+
   services.k3s = k3sConfig // {
     enable = true;
+    package = pkgs.k3s_1_35; # NOTE: Rook 1.19 supports Kubernetes 1.35 at most; bump after Rook 1.20
     disable = [ "local-storage" ]; # we are using Rook/Ceph instead
     tokenFile = config.sops.secrets.k3sToken.path;
   };

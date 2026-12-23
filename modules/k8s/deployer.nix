@@ -2,7 +2,7 @@
 # See: https://docs.k3s.io/installation/packaged-components#user-addons
 { config, pkgs, ... }:
 let
-  immichTag = "v3.1.0";
+  immichTag = "v2.7.5"; # NOTE: what is actually live; v3+ is a one-way database migration
   immichPostgresImage = "ghcr.io/tensorchord/cloudnative-vectorchord:18.3-1.1.1";
   immichLibraryPvcName = "immich-library-pvc"; # WARN: DO NOT CHANGE!!
   immichLibraryPvcSize = "100Gi"; # WARN: increase only; do not decrease!
@@ -13,10 +13,13 @@ in
     autoDeployCharts = {
       rook-ceph = {
         # https://rook.io/docs/rook/latest-release/Helm-Charts/operator-chart/
+        # WARN: 1.20 can only be reached from >= 1.19.5, so go through the latest 1.19.x first.
+        # 1.20 also needs the new ceph-csi-drivers chart, which replaces the csi.* values below.
+        # https://rook.io/docs/rook/v1.20/Upgrade/rook-upgrade/
         name = "rook-ceph";
         repo = "https://charts.rook.io/release";
-        version = "1.20.4";
-        hash = "sha256-VhwiCdC1cZwCh/d8fGO5FBvKSmOv5kS7ryF0MprOAfI=";
+        version = "1.19.1";
+        hash = "sha256-yndD6gxtoeOegD9TFUdepN9lPk+LyBp289NPQdoplS0=";
         targetNamespace = "rook-ceph";
         createNamespace = true;
         values = {
@@ -252,6 +255,12 @@ in
       };
     };
   };
+
+  # A manifest link left behind by a removed manifest dangles once its target is garbage collected,
+  # and a single dangling link makes k3s stop applying *every* manifest in the directory.
+  systemd.tmpfiles.rules = [
+    "r /var/lib/rancher/k3s/server/manifests/tailscale-ingress-proxies.yaml"
+  ];
 
   # WARN: make sure the node assigned to be the leader has access to this secret!
   sops.secrets.tailscale-oauth = {
