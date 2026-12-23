@@ -210,8 +210,8 @@ in
         # https://github.com/cloudnative-pg/charts/tree/main/charts/cloudnative-pg
         name = "cloudnative-pg";
         repo = "https://cloudnative-pg.github.io/charts";
-        version = "0.29.0";
-        hash = "sha256-Zo4GX/U1CNWCOHiP01s1WpJQYIQ2KalR3w5qk2Lm0y8=";
+        version = "0.30.0";
+        hash = "sha256-mT2oMfbvjdOLjSLaiKTCH8TVpSDAKhzu5M3k9ZPnfDw=";
         targetNamespace = "cnpg-system";
         createNamespace = true;
       };
