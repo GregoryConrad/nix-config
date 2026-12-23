@@ -111,14 +111,6 @@ in
             crashCollector.daysToRetain = 365;
             dashboard.ssl = false; # using Tailscale Ingress, which handles SSL for us
 
-            # Move the Ceph daemons' own keys to the AES256K type that Ceph 20.2.4 asks for.
-            # NOTE: the keys used to mount volumes stay as they are; AES256K there needs Linux >= 7.0.
-            # https://rook.io/docs/rook/latest-release/Storage-Configuration/Advanced/cephx-key-rotation/
-            security.cephx.daemon = {
-              keyRotationPolicy = "KeyGeneration";
-              keyGeneration = 2; # increase to rotate the keys again
-            };
-
             mgr.modules = [
               # Required for "Physical Disks" in Ceph dashboard
               {
