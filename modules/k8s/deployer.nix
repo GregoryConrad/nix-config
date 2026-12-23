@@ -3,7 +3,7 @@
 { config, pkgs, ... }:
 let
   immichTag = "v3.4.3";
-  immichPostgresImage = "ghcr.io/tensorchord/cloudnative-vectorchord:18.3-1.1.1";
+  immichPostgresImage = "ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1";
   immichLibraryPvcName = "immich-library-pvc"; # WARN: DO NOT CHANGE!!
   immichLibraryPvcSize = "200Gi"; # WARN: increase only; do not decrease!
   immichPostgresDbSize = "4Gi"; # WARN: increase only; do not decrease!
@@ -219,8 +219,8 @@ in
         # https://github.com/cloudnative-pg/charts/tree/main/charts/cluster
         name = "cluster";
         repo = "https://cloudnative-pg.github.io/charts";
-        version = "0.8.1";
-        hash = "sha256-xDh1M+ZlgaKT6iWSg3pkXgC+jC/MFsFSDB93WzzOHX4=";
+        version = "0.9.0";
+        hash = "sha256-lbI+5Lfisk167AOptqe3Uc5Cx0R/EpmjRGB2SkOo8DA=";
         targetNamespace = "immich";
         createNamespace = true;
         values = {
