@@ -273,8 +273,8 @@ in
         # https://github.com/tailscale/tailscale/tree/main/cmd/k8s-operator/deploy
         name = "tailscale-operator";
         repo = "https://pkgs.tailscale.com/helmcharts";
-        version = "1.102.2";
-        hash = "sha256-FAWqw4t1rgYVgjR3Y7PTXZg4THpqZgn6i02B8EqGGHo=";
+        version = "1.106.6";
+        hash = "sha256-fa41SwwDZIJVLWN8J3RMRxLy/M7P9FexorKHz9fD5V8=";
         targetNamespace = "tailscale";
         createNamespace = true;
       };
