@@ -13,13 +13,13 @@ in
     autoDeployCharts = {
       rook-ceph = {
         # https://rook.io/docs/rook/latest-release/Helm-Charts/operator-chart/
-        # WARN: 1.20 can only be reached from >= 1.19.5, so go through the latest 1.19.x first.
+        # WARN: 1.20 can only be reached from >= 1.19.5.
         # 1.20 also needs the new ceph-csi-drivers chart, which replaces the csi.* values below.
         # https://rook.io/docs/rook/v1.20/Upgrade/rook-upgrade/
         name = "rook-ceph";
         repo = "https://charts.rook.io/release";
-        version = "1.19.1";
-        hash = "sha256-yndD6gxtoeOegD9TFUdepN9lPk+LyBp289NPQdoplS0=";
+        version = "1.19.12";
+        hash = "sha256-kqkw/fmL72nr5QMHICcIzHYjdTc2EEmh0MFxzx/gcME=";
         targetNamespace = "rook-ceph";
         createNamespace = true;
         values = {
