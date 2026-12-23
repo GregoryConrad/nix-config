@@ -3,8 +3,10 @@
   # darwin-rebuild changelog
   system.stateVersion = 6;
 
+  nixpkgs.config.allowUnfree = true;
+
   homebrew.casks = [
-    "balenaetcher"
+    "etcher"
     "google-chrome"
     "ultimaker-cura"
     "zoom"
