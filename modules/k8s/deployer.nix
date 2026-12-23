@@ -82,10 +82,12 @@ in
             dashboard.ssl = false; # using Tailscale Ingress, which handles SSL for us
 
             mgr.modules = [
-              # Required for "Physical Disks" in Ceph dashboard
+              # Leaks memory or crashes the manager on Ceph 20.2.2 - 20.2.4.
+              # NOTE: "Physical Disks" in the Ceph dashboard needs this.
+              # https://rook.io/docs/rook/latest-release/Upgrade/ceph-upgrade/#disable-the-rook-mgr-module
               {
                 name = "rook";
-                enabled = true;
+                enabled = false;
               }
             ];
 
