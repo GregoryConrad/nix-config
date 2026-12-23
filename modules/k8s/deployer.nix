@@ -17,8 +17,8 @@ in
         # https://rook.io/docs/rook/latest-release/Helm-Charts/operator-chart/
         name = "rook-ceph";
         repo = "https://charts.rook.io/release";
-        version = "1.20.11";
-        hash = "sha256-AjAXc9zFbG7s6IcLmNClTQc5ix7BTiSZxzjhNP2UJms=";
+        version = "1.21.5";
+        hash = "sha256-+H9G4Iw4RrhAt4onR43SgOjM2twIBkM/aj//5+0ruTk=";
         targetNamespace = "rook-ceph";
         createNamespace = true;
         values = {
@@ -31,8 +31,8 @@ in
         # NOTE: keep on the same minor version as the ceph-csi-operator dependency of the rook-ceph chart.
         name = "ceph-csi-drivers";
         repo = "https://ceph.github.io/ceph-csi-operator";
-        version = "1.0.5";
-        hash = "sha256-LqgOHy7QhY/q0dGECY5k74ucEv2LRm8vT/OVUFeREP4=";
+        version = "1.1.1";
+        hash = "sha256-cXemjP9XSB8E+2K/yhKO9Uk0crcaK5qYR8H9JfuxS04=";
         targetNamespace = "rook-ceph";
         createNamespace = true;
         extraFieldDefinitions.spec.forceConflicts = true; # Rook created these resources before 1.20
