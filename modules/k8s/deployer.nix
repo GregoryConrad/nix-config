@@ -2,7 +2,7 @@
 # See: https://docs.k3s.io/installation/packaged-components#user-addons
 { config, pkgs, ... }:
 let
-  immichTag = "v3.4.3";
+  immichTag = "v4.0.1";
   immichPostgresImage = "ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1";
   immichLibraryPvcName = "immich-library-pvc"; # WARN: DO NOT CHANGE!!
   immichLibraryPvcSize = "200Gi"; # WARN: increase only; do not decrease!
@@ -241,8 +241,8 @@ in
         # https://github.com/immich-app/immich-charts
         name = "immich";
         repo = "oci://ghcr.io/immich-app/immich-charts/immich";
-        version = "0.13.1";
-        hash = "sha256-3yweC+LQ5/54bnqrLyFMiyE5TbeE8SnpU2pzM+bIFno=";
+        version = "0.14.0";
+        hash = "sha256-zC5xuyLW8+SpoQ8jimH+pXxvQK3sDCLP0dHsIrS6GBo=";
         targetNamespace = "immich";
         createNamespace = true;
         values = {
