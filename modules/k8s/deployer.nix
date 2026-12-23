@@ -256,12 +256,6 @@ in
     };
   };
 
-  # A manifest link left behind by a removed manifest dangles once its target is garbage collected,
-  # and a single dangling link makes k3s stop applying *every* manifest in the directory.
-  systemd.tmpfiles.rules = [
-    "r /var/lib/rancher/k3s/server/manifests/tailscale-ingress-proxies.yaml"
-  ];
-
   # WARN: make sure the node assigned to be the leader has access to this secret!
   sops.secrets.tailscale-oauth = {
     sopsFile = ../../secrets/tailscale-oauth.env;
