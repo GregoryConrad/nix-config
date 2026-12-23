@@ -15,55 +15,81 @@ in
     autoDeployCharts = {
       rook-ceph = {
         # https://rook.io/docs/rook/latest-release/Helm-Charts/operator-chart/
-        # WARN: 1.20 can only be reached from >= 1.19.5.
-        # 1.20 also needs the new ceph-csi-drivers chart, which replaces the csi.* values below.
-        # https://rook.io/docs/rook/v1.20/Upgrade/rook-upgrade/
         name = "rook-ceph";
         repo = "https://charts.rook.io/release";
-        version = "1.19.12";
-        hash = "sha256-kqkw/fmL72nr5QMHICcIzHYjdTc2EEmh0MFxzx/gcME=";
+        version = "1.20.11";
+        hash = "sha256-AjAXc9zFbG7s6IcLmNClTQc5ix7BTiSZxzjhNP2UJms=";
         targetNamespace = "rook-ceph";
         createNamespace = true;
         values = {
           # https://github.com/rook/rook/blob/master/deploy/charts/rook-ceph/values.yaml
           enableDiscoveryDaemon = true; # for "Physical Disks" in Ceph dashboard
-          csi.enableCephfsDriver = false; # NOTE: not using CephFS right now; save on some resources
+        };
+      };
+      ceph-csi-drivers = {
+        # https://rook.io/docs/rook/latest-release/Helm-Charts/csi-drivers-chart/
+        # NOTE: keep on the same minor version as the ceph-csi-operator dependency of the rook-ceph chart.
+        name = "ceph-csi-drivers";
+        repo = "https://ceph.github.io/ceph-csi-operator";
+        version = "1.0.5";
+        hash = "sha256-LqgOHy7QhY/q0dGECY5k74ucEv2LRm8vT/OVUFeREP4=";
+        targetNamespace = "rook-ceph";
+        createNamespace = true;
+        values = {
+          # https://github.com/rook/rook/blob/master/deploy/charts/ceph-csi-drivers/values.yaml
+          operatorConfig = {
+            namespace = "rook-ceph";
+            driverSpecDefaults = {
+              clusterName = "rook-ceph";
+              imageSet.name = "rook-csi-operator-image-set-configmap";
+              nodePlugin.priorityClassName = "system-node-critical";
+              controllerPlugin.priorityClassName = "system-cluster-critical";
+            };
+          };
 
-          # https://rook.io/docs/rook/latest-release/Getting-Started/Prerequisites/prerequisites/?h=nix#nixos
-          csi.csiRBDPluginVolume = [
-            {
-              name = "lib-modules";
-              hostPath.path = "/run/booted-system/kernel-modules/lib/modules/";
-            }
-            {
-              name = "host-nix";
-              hostPath.path = "/nix";
-            }
-          ];
-          csi.csiRBDPluginVolumeMount = [
-            {
-              name = "host-nix";
-              mountPath = "/nix";
-              readOnly = true;
-            }
-          ];
-          csi.csiCephFSPluginVolume = [
-            {
-              name = "lib-modules";
-              hostPath.path = "/run/booted-system/kernel-modules/lib/modules/";
-            }
-            {
-              name = "host-nix";
-              hostPath.path = "/nix";
-            }
-          ];
-          csi.csiCephFSPluginVolumeMount = [
-            {
-              name = "host-nix";
-              mountPath = "/nix";
-              readOnly = true;
-            }
-          ];
+          drivers = {
+            # WARN: the nodePlugin/controllerPlugin settings must be here and not in driverSpecDefaults,
+            # since the chart always gives each driver its own (empty) values, which take precedence.
+            rbd = {
+              enabled = true;
+              name = "rook-ceph.rbd.csi.ceph.com"; # WARN: DO NOT CHANGE!! Existing volumes refer to this.
+
+              # https://rook.io/docs/rook/latest-release/Getting-Started/Prerequisites/prerequisites/?h=nix#nixos
+              nodePlugin.volumes = [
+                {
+                  volume = {
+                    name = "lib-modules";
+                    hostPath.path = "/run/booted-system/kernel-modules/lib/modules/";
+                  };
+                  mount = {
+                    name = "lib-modules";
+                    mountPath = "/lib/modules";
+                    readOnly = true;
+                  };
+                }
+                {
+                  volume = {
+                    name = "host-nix";
+                    hostPath.path = "/nix";
+                  };
+                  mount = {
+                    name = "host-nix";
+                    mountPath = "/nix";
+                    readOnly = true;
+                  };
+                }
+              ];
+
+              controllerPlugin = {
+                hostNetwork = true; # the Ceph daemons are on the host network, too
+                replicas = 2;
+                deploymentStrategy.type = "Recreate"; # host ports would conflict in a rolling update
+              };
+            };
+            cephfs.enabled = false; # NOTE: not using CephFS right now; save on some resources
+            nfs.enabled = false;
+            nvmeof.enabled = false;
+          };
         };
       };
       rook-ceph-cluster = {
