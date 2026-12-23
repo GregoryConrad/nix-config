@@ -183,8 +183,8 @@ in
         # https://github.com/kubernetes-sigs/headlamp/tree/main/charts/headlamp
         name = "headlamp";
         repo = "https://kubernetes-sigs.github.io/headlamp";
-        version = "0.44.0";
-        hash = "sha256-Auo/ATHMjsAtZH3/U4Aur49+jZQoz3tcRkhIY1LVf4U=";
+        version = "0.47.0";
+        hash = "sha256-+czMWPu0o9o5OkgqxzQV/WtCZmmZyPHP6EadEJSlvi8=";
         targetNamespace = "kube-system";
         createNamespace = true;
         values = {
