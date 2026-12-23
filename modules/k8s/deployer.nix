@@ -104,15 +104,7 @@ in
         values = {
           # https://github.com/rook/rook/blob/master/deploy/charts/rook-ceph-cluster/values.yaml
           toolbox.enabled = true;
-
-          # Ceph 20.2.3 - 20.2.6 crash disks on hosts with 16 KB memory pages (both Pis) without this.
-          # NOTE: remove once on a release with https://github.com/ceph/ceph/pull/72073
-          # https://tracker.ceph.com/issues/79141
-          configOverride = ''
-            [osd]
-            bluefs_wal_envelope_mode = false
-          '';
-
+          cephImage.tag = "v20.2.6"; # NOTE: remove once the chart defaults to this or newer
           cephClusterSpec = {
             dataDirHostPath = "/var/lib/rook";
             network.provider = "host";
@@ -128,12 +120,10 @@ in
             };
 
             mgr.modules = [
-              # Leaks memory or crashes the manager on Ceph 20.2.2 - 20.2.4.
-              # NOTE: "Physical Disks" in the Ceph dashboard needs this.
-              # https://rook.io/docs/rook/latest-release/Upgrade/ceph-upgrade/#disable-the-rook-mgr-module
+              # Required for "Physical Disks" in Ceph dashboard
               {
                 name = "rook";
-                enabled = false;
+                enabled = true;
               }
             ];
 
