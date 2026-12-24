@@ -38,6 +38,7 @@
   # These don't cross-compile to 32-bit ARM
   programs.fish.enable = lib.mkForce false;
   system.tools.nixos-generate-config.enable = false; # because of its bcachefs-tools
+  boot.supportedFilesystems.xfs = lib.mkForce false;
 
   time.timeZone = "America/New_York";
 
