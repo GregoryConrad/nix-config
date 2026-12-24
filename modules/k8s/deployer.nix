@@ -97,8 +97,8 @@ in
         # https://rook.io/docs/rook/latest-release/Helm-Charts/ceph-cluster-chart/
         name = "rook-ceph-cluster";
         repo = "https://charts.rook.io/release";
-        version = "1.20.4";
-        hash = "sha256-3J6hqABWoEVPx+aed+v0SuMY9G26JuNAb+/F45TdTzA=";
+        version = "1.20.11";
+        hash = "sha256-n0u9z+xvaC8VWA9k9ndsFZo28cJECEH8qaTA6OIibyM=";
         targetNamespace = "rook-ceph";
         createNamespace = true;
         values = {
@@ -109,6 +109,14 @@ in
             network.provider = "host";
             crashCollector.daysToRetain = 365;
             dashboard.ssl = false; # using Tailscale Ingress, which handles SSL for us
+
+            # Move the Ceph daemons' own keys to the AES256K type that Ceph 20.2.4 asks for.
+            # NOTE: the keys used to mount volumes stay as they are; AES256K there needs Linux >= 7.0.
+            # https://rook.io/docs/rook/latest-release/Storage-Configuration/Advanced/cephx-key-rotation/
+            security.cephx.daemon = {
+              keyRotationPolicy = "KeyGeneration";
+              keyGeneration = 2; # increase to rotate the keys again
+            };
 
             mgr.modules = [
               # Leaks memory or crashes the manager on Ceph 20.2.2 - 20.2.4.
