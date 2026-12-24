@@ -54,7 +54,6 @@
 
   services.k3s = k3sConfig // {
     enable = true;
-    package = pkgs.k3s_1_35; # NOTE: Rook 1.19 supports Kubernetes 1.35 at most; bump after Rook 1.20
     disable = [ "local-storage" ]; # we are using Rook/Ceph instead
     tokenFile = config.sops.secrets.k3sToken.path;
   };
