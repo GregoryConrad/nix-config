@@ -26,6 +26,9 @@ in
       db_engine = "sqlite"; # the default, LMDB, isn't suited to 32-bit
       metadata_auto_snapshot_interval = "24h";
       replication_factor = 1;
+      # Off by default since other nodes usually have copies, but here this is the only one
+      metadata_fsync = true;
+      data_fsync = true;
       rpc_bind_addr = "127.0.0.1:3901";
       rpc_public_addr = "127.0.0.1:3901";
       s3_api = {
