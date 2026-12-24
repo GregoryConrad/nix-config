@@ -9,6 +9,7 @@ This repo is managed at the top level via `flake.nix`, which defines configurati
 - `optimus`, an old Optiplex 9020 that I picked up some years ago
 - `rpi5`, a Raspberry Pi 5 (16 GB RAM)
 - `octopi`, a Raspberry Pi 5 (8 GB RAM)
+- `rpi2`, a Raspberry Pi 2 (1 GB RAM) for offsite backups; not deployed by CI
 
 ### Building and Deploying
 ```bash
