@@ -13,13 +13,13 @@ in
     autoDeployCharts = {
       rook-ceph = {
         # https://rook.io/docs/rook/latest-release/Helm-Charts/operator-chart/
-        # WARN: 1.20 can only be reached from >= 1.19.5, so go through the latest 1.19.x first.
+        # WARN: 1.20 can only be reached from >= 1.19.5.
         # 1.20 also needs the new ceph-csi-drivers chart, which replaces the csi.* values below.
         # https://rook.io/docs/rook/v1.20/Upgrade/rook-upgrade/
         name = "rook-ceph";
         repo = "https://charts.rook.io/release";
-        version = "1.19.1";
-        hash = "sha256-yndD6gxtoeOegD9TFUdepN9lPk+LyBp289NPQdoplS0=";
+        version = "1.19.12";
+        hash = "sha256-kqkw/fmL72nr5QMHICcIzHYjdTc2EEmh0MFxzx/gcME=";
         targetNamespace = "rook-ceph";
         createNamespace = true;
         values = {
@@ -82,10 +82,12 @@ in
             dashboard.ssl = false; # using Tailscale Ingress, which handles SSL for us
 
             mgr.modules = [
-              # Required for "Physical Disks" in Ceph dashboard
+              # Leaks memory or crashes the manager on Ceph 20.2.2 - 20.2.4.
+              # NOTE: "Physical Disks" in the Ceph dashboard needs this.
+              # https://rook.io/docs/rook/latest-release/Upgrade/ceph-upgrade/#disable-the-rook-mgr-module
               {
                 name = "rook";
-                enabled = true;
+                enabled = false;
               }
             ];
 
@@ -255,12 +257,6 @@ in
       };
     };
   };
-
-  # A manifest link left behind by a removed manifest dangles once its target is garbage collected,
-  # and a single dangling link makes k3s stop applying *every* manifest in the directory.
-  systemd.tmpfiles.rules = [
-    "r /var/lib/rancher/k3s/server/manifests/tailscale-ingress-proxies.yaml"
-  ];
 
   # WARN: make sure the node assigned to be the leader has access to this secret!
   sops.secrets.tailscale-oauth = {
