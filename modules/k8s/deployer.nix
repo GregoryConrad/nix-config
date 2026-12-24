@@ -104,36 +104,18 @@ in
         values = {
           # https://github.com/rook/rook/blob/master/deploy/charts/rook-ceph-cluster/values.yaml
           toolbox.enabled = true;
-
-          # Ceph 20.2.3 - 20.2.6 crash disks on hosts with 16 KB memory pages (both Pis) without this.
-          # NOTE: remove once on a release with https://github.com/ceph/ceph/pull/72073
-          # https://tracker.ceph.com/issues/79141
-          configOverride = ''
-            [osd]
-            bluefs_wal_envelope_mode = false
-          '';
-
+          cephImage.tag = "v20.2.6"; # NOTE: remove once the chart defaults to this or newer
           cephClusterSpec = {
             dataDirHostPath = "/var/lib/rook";
             network.provider = "host";
             crashCollector.daysToRetain = 365;
             dashboard.ssl = false; # using Tailscale Ingress, which handles SSL for us
 
-            # Move the Ceph daemons' own keys to the AES256K type that Ceph 20.2.4 asks for.
-            # NOTE: the keys used to mount volumes stay as they are; AES256K there needs Linux >= 7.0.
-            # https://rook.io/docs/rook/latest-release/Storage-Configuration/Advanced/cephx-key-rotation/
-            security.cephx.daemon = {
-              keyRotationPolicy = "KeyGeneration";
-              keyGeneration = 2; # increase to rotate the keys again
-            };
-
             mgr.modules = [
-              # Leaks memory or crashes the manager on Ceph 20.2.2 - 20.2.4.
-              # NOTE: "Physical Disks" in the Ceph dashboard needs this.
-              # https://rook.io/docs/rook/latest-release/Upgrade/ceph-upgrade/#disable-the-rook-mgr-module
+              # Required for "Physical Disks" in Ceph dashboard
               {
                 name = "rook";
-                enabled = false;
+                enabled = true;
               }
             ];
 
