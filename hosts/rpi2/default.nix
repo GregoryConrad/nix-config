@@ -20,6 +20,21 @@
   # so cross-compile everything.
   nixpkgs.buildPlatform = "aarch64-linux";
   nixpkgs.hostPlatform = lib.mkForce "armv7l-linux"; # nixos-raspberrypi sets aarch64
+  nixpkgs.overlays = [
+    (final: prev: {
+      # Fish compiles a tool to run during its own build, which needs a pcre2 for the build machine
+      fish =
+        if prev.stdenv.hostPlatform == prev.stdenv.buildPlatform then
+          prev.fish
+        else
+          prev.fish.overrideAttrs (old: {
+            depsBuildBuild = (old.depsBuildBuild or [ ]) ++ [
+              final.buildPackages.stdenv.cc
+              final.buildPackages.pcre2
+            ];
+          });
+    })
+  ];
 
   boot.loader.raspberry-pi = {
     variant = "2";
@@ -38,6 +53,7 @@
   networking.useNetworkd = true;
 
   documentation.enable = false;
+  system.tools.nixos-generate-config.enable = false; # needs clang and bcachefs-tools compiled
 
   time.timeZone = "America/New_York";
 
