@@ -97,8 +97,8 @@ in
         # https://rook.io/docs/rook/latest-release/Helm-Charts/ceph-cluster-chart/
         name = "rook-ceph-cluster";
         repo = "https://charts.rook.io/release";
-        version = "1.20.11";
-        hash = "sha256-n0u9z+xvaC8VWA9k9ndsFZo28cJECEH8qaTA6OIibyM=";
+        version = "1.21.5";
+        hash = "sha256-zaNDwYVCSS1rWowQBQTpetZ0eqUF8WAUpOfKE9N27a0=";
         targetNamespace = "rook-ceph";
         createNamespace = true;
         values = {
