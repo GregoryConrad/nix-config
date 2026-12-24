@@ -9,6 +9,8 @@ let
   immichPostgresDbSize = "4Gi"; # WARN: increase only; do not decrease!
 in
 {
+  imports = [ ./chart-defaults.nix ];
+
   services.k3s = {
     autoDeployCharts = {
       rook-ceph = {
