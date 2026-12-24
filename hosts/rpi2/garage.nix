@@ -7,7 +7,6 @@ let
 in
 {
   # The external drive, formatted with: mkfs.btrfs -L backup /dev/sdX
-  boot.supportedFilesystems = [ "btrfs" ];
   fileSystems.${drive} = {
     device = "/dev/disk/by-label/backup";
     fsType = "btrfs";
@@ -33,11 +32,15 @@ in
         s3_region = "garage";
         api_bind_addr = "[::]:3900";
       };
+      admin.api_bind_addr = "[::]:3903"; # also serves the web admin
     };
   };
 
   # Only reachable over Tailscale
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 3900 ];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [
+    3900
+    3903
+  ];
 
   # Files on the external drive need an owner that stays the same across restarts
   users.users.garage = {

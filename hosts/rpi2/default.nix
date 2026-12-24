@@ -27,6 +27,11 @@
   boot.kernelPackages = pkgs.linuxPackages_rpi02; # 32-bit builds of this are for the Pi 2 as well
   hardware.raspberry-pi.config.all.options.arm_64bit.enable = lib.mkForce false;
 
+  # Keep it light: it's wired, and nothing on a Pi 2 needs extra firmware
+  networking.networkmanager.enable = lib.mkForce false;
+  hardware.enableRedistributableFirmware = lib.mkForce false;
+  documentation.enable = false;
+
   # Only has 1 GB of RAM
   zramSwap.enable = true;
 
@@ -39,10 +44,7 @@
   users.users.${username} = {
     isNormalUser = true;
     description = username;
-    extraGroups = [
-      "wheel"
-      "networkmanager"
-    ];
+    extraGroups = [ "wheel" ];
     openssh.authorizedKeys.keyFiles = [ ../../deploy/authorized_keys.pub ];
   };
 
