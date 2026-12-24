@@ -104,6 +104,15 @@ in
         values = {
           # https://github.com/rook/rook/blob/master/deploy/charts/rook-ceph-cluster/values.yaml
           toolbox.enabled = true;
+
+          # Ceph 20.2.3 - 20.2.6 crash disks on hosts with 16 KB memory pages (both Pis) without this.
+          # NOTE: remove once on a release with https://github.com/ceph/ceph/pull/72073
+          # https://tracker.ceph.com/issues/79141
+          configOverride = ''
+            [osd]
+            bluefs_wal_envelope_mode = false
+          '';
+
           cephClusterSpec = {
             dataDirHostPath = "/var/lib/rook";
             network.provider = "host";
