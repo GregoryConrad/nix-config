@@ -19,5 +19,15 @@ in
     optimus = mkNode "optimus" "x86_64-linux";
     rpi5 = mkNode "rpi5" "aarch64-linux";
     octopi = mkNode "octopi" "aarch64-linux";
+
+    # deploy-rs has no 32-bit ARM packages, so build its activation script with the host's own pkgs
+    rpi2 = {
+      hostname = "rpi2";
+      profiles.system.path =
+        let
+          host = self.nixosConfigurations.rpi2;
+        in
+        (host.pkgs.extend deploy-rs.overlays.default).deploy-rs.lib.activate.nixos host;
+    };
   };
 }

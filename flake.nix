@@ -182,5 +182,23 @@
             ./hosts/octopi
           ];
         };
+
+      images.rpi2 = self.nixosConfigurations.rpi2.config.system.build.sdImage;
+      nixosConfigurations.rpi2 =
+        let
+          username = "gconrad";
+          hostname = "rpi2";
+          specialArgs = inputs // {
+            inherit username hostname;
+          };
+        in
+        nixos-raspberrypi.lib.nixosSystem {
+          inherit specialArgs;
+          modules = [
+            ./modules/nixos-common.nix
+            ./modules/management.nix
+            ./hosts/rpi2
+          ];
+        };
     };
 }
