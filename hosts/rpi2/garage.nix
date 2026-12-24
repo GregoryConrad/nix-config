@@ -19,7 +19,7 @@ in
 
   services.garage = {
     enable = true;
-    package = pkgs.garage_2.override { withWebAdmin = false; };
+    package = pkgs.garage_2;
     environmentFile = secrets;
     settings = {
       metadata_dir = "${dataDir}/meta";
