@@ -265,6 +265,9 @@ in
               key = "uri";
             };
           };
+          # Stop the old pod before starting the new one: the library volume only attaches to one node
+          # at a time, so upgrades would hang whenever the new pod lands on a different node.
+          server.controllers.main.strategy = "Recreate";
           server.ingress.main = {
             enabled = true;
             className = "tailscale";
