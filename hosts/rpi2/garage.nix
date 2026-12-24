@@ -3,7 +3,7 @@
 let
   drive = "/mnt/backup";
   dataDir = "${drive}/garage";
-  secrets = "/var/lib/garage-secrets/env";
+  secrets = "${dataDir}/rpc-secret.env";
 in
 {
   # The external drive, formatted with: mkfs.btrfs -L backup /dev/sdX
@@ -19,7 +19,12 @@ in
 
   services.garage = {
     enable = true;
-    package = pkgs.garage_2.override { withWebAdmin = false; };
+    package = (pkgs.garage_2.override { withWebAdmin = false; }).overrideAttrs (old: {
+      # Link-time optimization needs more memory than the Mac's Linux builder has
+      env = (old.env or { }) // {
+        CARGO_PROFILE_RELEASE_LTO = "off";
+      };
+    });
     environmentFile = secrets;
     settings = {
       metadata_dir = "${dataDir}/meta";
@@ -67,7 +72,6 @@ in
     script = ''
       install -d -o garage -g garage ${dataDir} ${dataDir}/meta ${dataDir}/data
       if [ ! -s ${secrets} ]; then
-        mkdir -p "$(dirname ${secrets})"
         echo "GARAGE_RPC_SECRET=$(openssl rand -hex 32)" > ${secrets}
       fi
     '';

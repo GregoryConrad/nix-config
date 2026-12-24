@@ -1,4 +1,3 @@
-# Raspberry Pi 2 Model B V1.1 (32-bit ARM), used as an offsite backup target.
 {
   lib,
   modulesPath,
@@ -27,7 +26,7 @@
     bootloader = "kernel";
     firmwarePackage = pkgs.raspberrypifw;
   };
-  boot.kernelPackages = pkgs.linuxPackagesFor (pkgs.linux_rpi02.override { rpiModel = "2"; });
+  boot.kernelPackages = pkgs.linuxPackages_rpi02; # 32-bit builds of this are for the Pi 2 as well
   hardware.raspberry-pi.config.all.options.arm_64bit.enable = lib.mkForce false;
   hardware.enableRedistributableFirmware = lib.mkForce false; # nothing on a Pi 2 needs it
 
