@@ -5,7 +5,7 @@ let
   immichTag = "v3.4.3";
   immichPostgresImage = "ghcr.io/tensorchord/cloudnative-vectorchord:18.3-1.1.1";
   immichLibraryPvcName = "immich-library-pvc"; # WARN: DO NOT CHANGE!!
-  immichLibraryPvcSize = "100Gi"; # WARN: increase only; do not decrease!
+  immichLibraryPvcSize = "200Gi"; # WARN: increase only; do not decrease!
   immichPostgresDbSize = "4Gi"; # WARN: increase only; do not decrease!
 in
 {
