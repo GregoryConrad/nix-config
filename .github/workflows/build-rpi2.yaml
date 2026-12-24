@@ -1,0 +1,33 @@
+# TEMPORARY: builds rpi2 into the Cachix cache without deploying it. Remove before merging.
+name: Build rpi2
+
+on:
+  pull_request:
+    branches:
+      - master
+
+concurrency:
+  group: build-rpi2
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350 # GitHub stops jobs at 6 hours; finished packages are cached for the next run
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+      - uses: cachix/cachix-action@v16
+        with:
+          name: gregoryconrad-nix-config
+          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
+      - run: df -h /
+      - run: >-
+          nix build --keep-going --print-build-logs --max-jobs 2
+          .#images.rpi2
+          .#deploy.nodes.rpi2.profiles.system.path
+      - if: always()
+        run: df -h /
