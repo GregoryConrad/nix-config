@@ -19,12 +19,7 @@ in
 
   services.garage = {
     enable = true;
-    package = (pkgs.garage_2.override { withWebAdmin = false; }).overrideAttrs (old: {
-      # Link-time optimization needs more memory than the Mac's Linux builder has
-      env = (old.env or { }) // {
-        CARGO_PROFILE_RELEASE_LTO = "off";
-      };
-    });
+    package = pkgs.garage_2.override { withWebAdmin = false; };
     environmentFile = secrets;
     settings = {
       metadata_dir = "${dataDir}/meta";
