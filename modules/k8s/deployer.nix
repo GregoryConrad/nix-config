@@ -3,7 +3,7 @@
 { config, pkgs, ... }:
 let
   immichTag = "v3.4.3";
-  immichPostgresImage = "ghcr.io/tensorchord/cloudnative-vectorchord:18.3-1.1.1";
+  immichPostgresImage = "ghcr.io/tensorchord/cloudnative-vectorchord:18.6-1.1.1";
   immichLibraryPvcName = "immich-library-pvc"; # WARN: DO NOT CHANGE!!
   immichLibraryPvcSize = "200Gi"; # WARN: increase only; do not decrease!
   immichPostgresDbSize = "4Gi"; # WARN: increase only; do not decrease!
@@ -183,8 +183,8 @@ in
         # https://github.com/kubernetes-sigs/headlamp/tree/main/charts/headlamp
         name = "headlamp";
         repo = "https://kubernetes-sigs.github.io/headlamp";
-        version = "0.44.0";
-        hash = "sha256-Auo/ATHMjsAtZH3/U4Aur49+jZQoz3tcRkhIY1LVf4U=";
+        version = "0.47.0";
+        hash = "sha256-+czMWPu0o9o5OkgqxzQV/WtCZmmZyPHP6EadEJSlvi8=";
         targetNamespace = "kube-system";
         createNamespace = true;
         values = {
@@ -210,8 +210,8 @@ in
         # https://github.com/cloudnative-pg/charts/tree/main/charts/cloudnative-pg
         name = "cloudnative-pg";
         repo = "https://cloudnative-pg.github.io/charts";
-        version = "0.29.0";
-        hash = "sha256-Zo4GX/U1CNWCOHiP01s1WpJQYIQ2KalR3w5qk2Lm0y8=";
+        version = "0.30.0";
+        hash = "sha256-mT2oMfbvjdOLjSLaiKTCH8TVpSDAKhzu5M3k9ZPnfDw=";
         targetNamespace = "cnpg-system";
         createNamespace = true;
       };
@@ -219,8 +219,8 @@ in
         # https://github.com/cloudnative-pg/charts/tree/main/charts/cluster
         name = "cluster";
         repo = "https://cloudnative-pg.github.io/charts";
-        version = "0.8.1";
-        hash = "sha256-xDh1M+ZlgaKT6iWSg3pkXgC+jC/MFsFSDB93WzzOHX4=";
+        version = "0.9.0";
+        hash = "sha256-lbI+5Lfisk167AOptqe3Uc5Cx0R/EpmjRGB2SkOo8DA=";
         targetNamespace = "immich";
         createNamespace = true;
         values = {
@@ -273,8 +273,8 @@ in
         # https://github.com/tailscale/tailscale/tree/main/cmd/k8s-operator/deploy
         name = "tailscale-operator";
         repo = "https://pkgs.tailscale.com/helmcharts";
-        version = "1.102.2";
-        hash = "sha256-FAWqw4t1rgYVgjR3Y7PTXZg4THpqZgn6i02B8EqGGHo=";
+        version = "1.106.6";
+        hash = "sha256-fa41SwwDZIJVLWN8J3RMRxLy/M7P9FexorKHz9fD5V8=";
         targetNamespace = "tailscale";
         createNamespace = true;
       };
